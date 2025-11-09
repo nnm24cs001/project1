@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Polling System</title>
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    overflow-x: hidden;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #333;
+}
+
+.navlinks {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    align-items: center;
+    font-weight: 600;
+}
+
+.navlinks a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.navlinks a:hover {
+    color: #ff8c42;
+}
+
+.auth-buttons {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.signin, .signup {
+    background: #ff8c42;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 26px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.26s;
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.signin,.signup {
+    background: white;
+    color: #ff8c42;
+    border: 2px solid #ff8c42;
+    box-shadow: none;
+}
+
+.signin:hover {
+    background: #ff8c42;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+.signup:hover {
+    background: #ff8c42;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+section {
+    padding: 80px 60px;
+    padding-top: 140px;
+    min-height: calc(100vh - 80px);
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+#home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.home-content {
+    max-width: 700px;
+}
+
+.home-content h1 {
+    font-size: 56px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: #1a1a1a;
+    font-weight: 900;
+}
+
+.home-content p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.poll-btn {
+    background: #ff8c42;
+    color: white;
+    padding: 18px 50px;
+    border-radius: 35px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.26s;
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.poll-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+#about {
+    background: white;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.about-content p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-box {
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.feature-box h3 {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+#contact {
+    background: white;
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-content h2 {
+    font-size: 36px;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #ff8c42;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background: #ff8c42;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 26px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.26s;
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 30px;
+    }
+    
+    section {
+        padding: 60px 30px;
+        padding-top: 120px;
+    }
+    
+    .home-content h1 {
+        font-size: 32px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<body>
+    <nav>
+        <div class="logo">Anympoll</div>
+        <ul class="navlinks">
+            <li><a href="#home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#about" onclick="showSection('about')">About</a></li>
+            <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="signin.html" class="signin">Sign in</a>
+            <a href="signup.html" class="signup">Sign up</a>
+        </div>
+    </nav>
+
+    <section id="home" class="active">
+        <div class="home-content">
+            <h1>Welcome to Anympoll</h1>
+            <p>Create and share polls instantly. Engage with your community and gather valuable insights through our simple and intuitive polling platform.</p>
+            <a href="signin.html" class="poll-btn">Create Your First Poll</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-content">
+            <h2>About Us</h2>
+            <p>Anympoll is a modern polling platform designed to make gathering opinions simple and effective. Whether you're conducting market research, gathering feedback, or just curious about what people think, we've got you covered.</p>
+            
+            <p>Our mission is to democratize decision-making by providing everyone with the tools to create meaningful polls and understand their audience better.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Easy to Use</h3>
+                    <p>Create polls in seconds with our intuitive interface. No technical knowledge required.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Real-time Results</h3>
+                    <p>Watch responses come in live and see instant analytics as people vote.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Share Anywhere</h3>
+                    <p>Share your polls via link, email, or social media with just one click.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Anonymous Voting</h3>
+                    <p>Ensure honest feedback with our anonymous polling options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-content">
+            <h2>Contact Us</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Poll System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.page {
+  display: none;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page.active {
+  display: block;
+}
+
+.page h2 {
+  font-size: 32px;
+  color: #1a1a1a;
+  font-weight: 900;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 20px 0 8px;
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input {
+  margin: 8px 0;
+  padding: 14px 16px;
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff8c42;
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+}
+
+input:read-only {
+  background: #f8f9fa;
+  cursor: default;
+}
+
+#options {
+  margin: 10px 0;
+}
+
+button {
+  margin: 10px 0;
+  padding: 14px 24px;
+  width: 100%;
+  border-radius: 26px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.26s;
+  font-family: inherit;
+}
+
+button.primary, #createPoll, #viewResults {
+  background: #ff8c42;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+}
+
+button.primary:hover, #createPoll:hover, #viewResults:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+#addOption, #copyLink, #refresh, #exportPDF {
+  background: white;
+  color: #ff8c42;
+  border: 2px solid #ff8c42;
+  box-shadow: none;
+}
+
+#addOption:hover, #copyLink:hover, #refresh:hover, #exportPDF:hover {
+  background: #ff8c42;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 14px;
+  color: #666;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.controls button {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px 24px;
+  border-radius: 26px;
+  background: #ff8c42;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.26s;
+  box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+#pieChart {
+  margin: 20px 0;
+  max-height: 300px;
+}
+
+canvas {
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+
+  .page h2 {
+    font-size: 28px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls button {
+    width: 100%;
+  }
+}
+</style>
+<body>
+  <section id="page1" class="page active">
+    <h2>Create Poll</h2>
+    <label>Question:</label>
+    <input id="question" placeholder="Enter your question">
+
+    <label>Options:</label>
+    <div id="options">
+      <input placeholder="Option 1">
+      <input placeholder="Option 2">
+    </div>
+    <button id="addOption">+ Add Option</button>
+    <div id="msg" class="error"></div>
+
+    <button id="createPoll" class="btn primary">Create Poll</button>
+  </section>
+
+  <section id="linkPage" class="page">
+    <h2>Poll Created!</h2>
+    <label>Poll Link:</label>
+    <input id="pollLink" readonly>
+    <button id="copyLink">Copy Link</button>
+    <p class="note">Share this link with participants to vote.</p>
+    <button id="viewResults" class="btn primary">View Results</button>
+  </section>
+
+  <section id="resultsPage" class="page">
+    <h2>Poll Results</h2>
+    <canvas id="pieChart"></canvas>
+    <div class="controls">
+      <button id="refresh">🔄 Refresh</button>
+      <button id="exportPDF">📄 Export PDF</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

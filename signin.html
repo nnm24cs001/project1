@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-in Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f8f9fa;
+    padding-top: 76px;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 9999;
+}
+
+.header-nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 60px;
+}
+
+.home-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ff8c42;
+    color: white;
+    border-radius: 26px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.26s;
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+}
+
+.home-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+.signin-container {
+    padding: 40px;
+    max-width: 450px;
+    width: 100%;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.signin h1 {
+    font-size: 32px;
+    color: #1a1a1a;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.signin hr {
+    border: none;
+    border-top: 2px solid #f0f0f0;
+    margin: 20px 0;
+}
+
+.signin p {
+    color: #666;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: none;
+    transform: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff8c42;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+}
+
+.form-opns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+    accent-color: #ff8c42;
+}
+
+.forgot-password {
+    color: #ff8c42;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #e67a31;
+    text-decoration: underline;
+}
+
+.signin-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background: #ff8c42;
+    color: white;
+    border: none;
+    border-radius: 26px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.26s;
+    box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+    margin-bottom: 25px;
+}
+
+.signin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+.signin-btn a {
+    color: white;
+    text-decoration: none;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #999;
+    font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.divider::before {
+    margin-right: 15px;
+}
+
+.divider::after {
+    margin-left: 15px;
+}
+
+.social-signin {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-btn:hover {
+    border-color: #ff8c42;
+    color: #ff8c42;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.signup-link {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #ff8c42;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: all 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: #e67a31;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .header-nav {
+        padding: 0 20px;
+    }
+    
+    .signin-container {
+        padding: 30px 20px;
+    }
+
+    .signin h1 {
+        font-size: 28px;
+    }
+    
+    body {
+        padding: 20px 15px;
+        padding-top: 76px;
+    }
+}
+</style>
+<body>
+   <header class="site-header">
+  <nav class="header-nav">
+    <a href="index.html" class="home-link">Home</a>
+    <a href="signup.html" class="home-link">Sign up</a>
+  </nav>
+</header>
+
+    <div class="signin-container">
+    <div class="signin">
+        <div class="logo"></div>
+        <h1>Welcome</h1>
+        <hr>
+        <p>Sign-In To Continue Using Our Polling System</p>
+    </div>
+
+    <form id="Sign-In Form">
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter Your Email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter Your Password" required>
+        </div>
+
+        <div class="form-opns">
+            <label class="remember-me">
+                <input type="checkbox" id="remember">Remember Me</label>
+                <a href="signup.html" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="signin-btn"><a href="question.html">Sign In</a></button>
+    </form>
+
+    <div class="divider">or continue with</div>
+
+    <div class="social-signin">
+        <button class="social-btn" title="Sign-In with Google">Google</button>
+        <button class="social-btn" title="Sign-In with Facebook">Facebook</button>
+    </div>
+
+    <div class="signup-link">
+        Don't have an account?<a href="signup.html">Sign Up</a> 
+    </div>
+    </div>
+
+<script>
+    document.getElementById('Sign-In Form').addEventListener('submit',function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const remember = document.getElementById('remember').checked;
+
+        const btn = document.querySelector('.signin-btn');
+        btn.textContent = 'Signing In...';
+        btn.style.opacity = '0.8';
+
+        setTimeout(() => {
+            alert('Sign in successful! Welcome back, ' + email);
+            btn.innerHTML = '<a href="question.html">Sign In</a>';
+            btn.style.opacity = '1';
+        }, 1500);
+    });
+
+    document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.addEventListener('click',function() {
+            const provider = this.title.split(' with ')[1];
+            alert('Signing in with ' + provider + '...');
+        });
+    });
+</script>    
+    
+</body>
+</html>
